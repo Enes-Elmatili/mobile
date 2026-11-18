@@ -245,7 +245,7 @@ export default function ProviderDetailScreen() {
 
   // Build subtitle parts: category, experience, city
   const subtitleParts: string[] = [];
-  if (provider.categories?.[0]?.name) subtitleParts.push(provider.categories[0].name.toUpperCase());
+  if (provider.categories?.[0]?.name) subtitleParts.push(translateCategory(t, provider.categories[0]).toUpperCase());
   if (memberSince) subtitleParts.push(t('providers.since', { date: memberSince }).toUpperCase());
   if (provider.city) subtitleParts.push(provider.city.toUpperCase());
   const subtitleText = subtitleParts.join(' \u00B7 ');

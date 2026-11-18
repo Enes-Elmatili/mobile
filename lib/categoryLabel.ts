@@ -25,12 +25,19 @@ type CategoryLike =
   | null
   | undefined;
 
+/** Slug stable : celui du serveur, sinon dérivé du nom (« Électricité » → « electricite »). Certaines routes n'envoient pas le slug. */
+function categorySlug(cat: { name?: string | null; slug?: string | null }): string {
+  const given = (cat.slug || '').toLowerCase().trim();
+  if (given) return given;
+  return (cat.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 /**
  * Avec `t` du hook useTranslation — version recommandée dans les composants.
  */
 export function translateCategory(t: TFunction, cat: CategoryLike): string {
   if (!cat) return '';
-  const slug = (cat.slug || '').toLowerCase().trim();
+  const slug = categorySlug(cat);
   const fallback = cat.name || '';
   if (!slug) return fallback;
   // defaultValue garantit que si `category.<slug>` n'existe pas dans la locale
@@ -43,7 +50,7 @@ export function translateCategory(t: TFunction, cat: CategoryLike): string {
  */
 export function translateCategoryRaw(cat: CategoryLike): string {
   if (!cat) return '';
-  const slug = (cat.slug || '').toLowerCase().trim();
+  const slug = categorySlug(cat);
   const fallback = cat.name || '';
   if (!slug) return fallback;
   return i18nInstance.t(`category.${slug}`, { defaultValue: fallback });
