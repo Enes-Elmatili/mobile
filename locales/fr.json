@@ -1981,7 +1981,7 @@
     "cat_account": "Compte",
     "cat_providers": "Prestataires",
     "client_q1": "Comment fonctionne le paiement ?",
-    "client_a1": "Pour une mission à prix fixe, vous payez à la commande via Stripe (carte, Bancontact, Apple Pay, Google Pay). Pour une demande avec devis, seuls les frais de déplacement (29€ standard, 49€ urgent) sont prélevés à la commande — le reste est facturé après acceptation du devis.",
+    "client_a1": "Pour une mission à prix fixe, vous payez à la commande via Stripe (carte, Bancontact, Apple Pay, Google Pay). Pour une demande avec devis, seuls les frais de déplacement (à partir de 29 € pour un devis, 49 € pour un diagnostic ; le montant exact s'affiche avant le paiement) sont prélevés à la commande — le reste est facturé après acceptation du devis.",
     "client_q2": "Bancontact et Apple Pay sont-ils acceptés ?",
     "client_a2": "Oui, tous les moyens de paiement supportés par Stripe sont disponibles : carte, Bancontact, Apple Pay, Google Pay et Klarna selon le montant.",
     "client_q3": "Comment se passe le remboursement si personne n'accepte ma demande ?",

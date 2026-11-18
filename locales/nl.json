@@ -1981,7 +1981,7 @@
     "cat_account": "Account",
     "cat_providers": "Vakmensen",
     "client_q1": "Hoe werkt de betaling?",
-    "client_a1": "Voor een missie met vaste prijs betaalt u bij bestelling via Stripe (kaart, Bancontact, Apple Pay, Google Pay). Voor een aanvraag met offerte worden alleen de verplaatsingskosten (29€ standaard, 49€ dringend) bij bestelling afgehouden — de rest wordt gefactureerd na acceptatie van de offerte.",
+    "client_a1": "Voor een missie met vaste prijs betaalt u bij bestelling via Stripe (kaart, Bancontact, Apple Pay, Google Pay). Voor een aanvraag met offerte worden alleen de verplaatsingskosten (vanaf 29 € voor een offerte, 49 € voor een diagnose; het exacte bedrag ziet u vóór de betaling) bij bestelling afgehouden — de rest wordt gefactureerd na acceptatie van de offerte.",
     "client_q2": "Worden Bancontact en Apple Pay aanvaard?",
     "client_a2": "Ja, alle betaalmiddelen ondersteund door Stripe zijn beschikbaar: kaart, Bancontact, Apple Pay, Google Pay en Klarna afhankelijk van het bedrag.",
     "client_q3": "Hoe verloopt de terugbetaling als niemand mijn aanvraag aanvaardt?",

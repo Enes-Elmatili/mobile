@@ -2011,7 +2011,7 @@
     "cat_account": "Konto",
     "cat_providers": "Fachowcy",
     "client_q1": "Jak działa płatność?",
-    "client_a1": "Przy zleceniu w stałej cenie płacisz od razu przy zamówieniu przez Stripe (karta, Bancontact, Apple Pay, Google Pay). Przy zleceniu z wyceną od razu pobierana jest tylko opłata za dojazd (29 € standardowo, 49 € w trybie pilnym) — resztę płacisz po zaakceptowaniu wyceny.",
+    "client_a1": "Przy zleceniu w stałej cenie płacisz od razu przy zamówieniu przez Stripe (karta, Bancontact, Apple Pay, Google Pay). Przy zleceniu z wyceną od razu pobierana jest tylko opłata za dojazd (od 29 € przy wycenie, od 49 € przy diagnozie; dokładna kwota jest widoczna przed płatnością) — resztę płacisz po zaakceptowaniu wyceny.",
     "client_q2": "Czy można płacić przez Bancontact i Apple Pay?",
     "client_a2": "Tak, dostępne są wszystkie metody płatności obsługiwane przez Stripe: karta, Bancontact, Apple Pay, Google Pay oraz Klarna, w zależności od kwoty.",
     "client_q3": "Jak wygląda zwrot pieniędzy, jeśli nikt nie przyjmie mojego zlecenia?",

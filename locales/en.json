@@ -1981,7 +1981,7 @@
     "cat_account": "Account",
     "cat_providers": "Providers",
     "client_q1": "How does payment work?",
-    "client_a1": "For a fixed-price mission, you pay upfront via Stripe (card, Bancontact, Apple Pay, Google Pay). For a quote request, only the callout fee (€29 standard, €49 urgent) is charged upfront — the rest is billed after you accept the quote.",
+    "client_a1": "For a fixed-price mission, you pay upfront via Stripe (card, Bancontact, Apple Pay, Google Pay). For a quote request, only the callout fee (from €29 for a quote, €49 for a diagnosis; the exact amount is shown before you pay) is charged upfront — the rest is billed after you accept the quote.",
     "client_q2": "Are Bancontact and Apple Pay accepted?",
     "client_a2": "Yes, all payment methods supported by Stripe are available: card, Bancontact, Apple Pay, Google Pay, and Klarna depending on the amount.",
     "client_q3": "How do refunds work if no one accepts my request?",
