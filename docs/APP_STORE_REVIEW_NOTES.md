@@ -6,9 +6,9 @@
 
 ## 1. What is FIXED? / Présentation
 
-FIXED is an on-demand home-services marketplace (two-sided): **clients** book a local professional (plumbing & locksmith during this beta), **providers** receive the job, travel to the address, complete the work, and get paid. Real-time chat, live provider tracking, in-app calls, and Stripe payments are core features.
+FIXED is an on-demand home-services marketplace (two-sided): **clients** book a local professional (plumbing & locksmith), **providers** receive the job, travel to the address, complete the work, and get paid. Real-time chat, live provider tracking, in-app calls, and Stripe payments are core features.
 
-- **Beta scope:** service area limited to **Ixelles (Brussels, Belgium)**; services limited to **plumbing & locksmith**.
+- **Service area:** the whole **Brussels-Capital Region (Belgium)** — all 19 municipalities, postal codes **1000–1212**. Services currently offered: **plumbing & locksmith**.
 - **Languages:** French (default), Dutch, English, Polish.
 - **Payments:** Stripe **LIVE** mode (see §3 — reviewers use a payment-bypassed demo account, no real charge).
 
@@ -60,7 +60,7 @@ The payment bypass applies **only** to the two allowlisted demo emails in §2. A
 
 1. On the sign-up screen, tap **Continue with Apple** — one tap, no email code required (Apple/Google sign-in is auto-verified server-side).
 2. Complete the short profile form (name, phone, address). Use the address below.
-3. Dashboard → **New request** → address **`Place Eugène Flagey, 1050 Ixelles`** ⚠️ mandatory: the beta service area only accepts postal codes **1050 / 1060 / 1180**; any other address blocks the flow.
+3. Dashboard → **New request** → address **`Place Eugène Flagey, 1050 Ixelles`** ⚠️ the address must be in the Brussels-Capital Region (postal codes **1000–1212**); an address outside the service area blocks the flow.
 4. Pick a service → a time slot → **Step 4 "Review"** → tap **Confirm mission**.
 5. The Stripe payment sheet opens with **Apple Pay listed first**.
 6. Tap **Cancel**. **Nothing is charged** — the PaymentIntent is only confirmed if the payment is completed. Simply opening the sheet is enough to verify the Apple Pay integration.
@@ -78,15 +78,15 @@ Alternatively, reply in Resolution Center and we will remove the demo account fr
 
 ### A. Client — book a service
 1. Log in as the **Client** account.
-2. On the dashboard, tap **"Nouvelle demande"** (or the plumbing service card).
-3. Choose a category (e.g. **Plomberie**), add a short description, and select the pre-filled **Ixelles** address (`Place Eugène Flagey, 1050 Ixelles`). ⚠️ Keep the address inside Ixelles — outside the beta zone no provider will match.
-4. Continue to the summary and confirm. **The payment step is auto-bypassed** (see §3). The request is published.
-5. You can now open **Messagerie** to chat, and see the request under **"Mes demandes" / Documents**.
+2. On the Home tab, tap **New request**.
+3. Step 1 *Location*: use `Place Eugène Flagey, 1050 Ixelles` (any address in the Brussels-Capital Region works — outside it the flow is blocked). Step 2 *Service*: choose **Plumbing** or **Locksmith**, then a **fixed-price** service (one showing an upfront price). Step 3 *Schedule*: **Now** or a time slot.
+4. Step 4 *Review*: tap **Confirm mission**. **The payment step is auto-bypassed** for fixed-price services (see §3). The request is published. Please do not use a quote/diagnostic service with the demo account: the call-out fee is not bypassed and would be a real charge.
+5. The request appears under **My requests** on the Home tab; **Messages** opens the chat once a provider has accepted.
 
 ### B. Provider — receive & complete a job
 1. Log out, then log in as the **Provider** account (already verified & ACTIVE).
-2. On the provider dashboard, toggle **online**.
-3. A pre-seeded demo mission (**"fuite sous évier"**, Ixelles) is available under **Opportunités / Missions**. Open it and **Accept**.
+2. On the provider Home tab, tap **Go online**.
+3. A pre-seeded demo mission (Place Eugène Flagey, Ixelles) is available under **Missions → Opportunities**. Open it and tap **Accept**.
 4. Follow the mission screen through to **completion** (a 4-digit PIN shown on the client side confirms arrival — for the demo both accounts are yours, so you can read the PIN from the client account if needed).
 
 ### C. Other features to exercise
@@ -110,7 +110,7 @@ None of these are required to complete the basic booking flow above; they can be
 ## 6. Notes / Remarques
 
 - The demo accounts are labelled **"ZZ APPLE REVIEW"** in our admin and are removed after approval.
-- If a screen looks empty, it usually means you are **outside the Ixelles beta zone** — use the pre-filled Ixelles address.
+- If the booking flow refuses an address, it is **outside the Brussels-Capital Region** — use `Place Eugène Flagey, 1050 Ixelles`.
 - Contact for review questions: **support@thefixed.app**.
 
 ---
