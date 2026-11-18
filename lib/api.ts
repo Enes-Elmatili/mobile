@@ -527,10 +527,9 @@ class ApiClient {
   ratings = {
     create: (data: { requestId: string; rating: number; comment?: string }) =>
       this.post<OkResponse>('/ratings', data),
-    list: (providerId?: string) => {
-      const query = providerId ? `?providerId=${providerId}` : '';
-      return this.request<RatingsResponse>(`/ratings${query}`);
-    },
+    /** Sans id : les avis donnés par le client connecté. Avec id : les avis reçus par ce prestataire (GET /ratings/:providerId). */
+    list: (providerId?: string) =>
+      this.request<RatingsResponse>(providerId ? `/ratings/${encodeURIComponent(providerId)}` : '/ratings'),
   };
 
   // ==================== DOCUMENTS ====================

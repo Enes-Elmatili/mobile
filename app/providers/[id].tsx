@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { translateCategory } from '@/lib/categoryLabel';
 import { api } from '@/lib/api';
 import type { ProviderSummary } from '@/lib/types';
@@ -48,16 +49,24 @@ function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
   );
 }
 
-function timeAgo(iso: string): string {
+function timeAgo(iso: string, t: TFunction): string {
   const diff = Date.now() - new Date(iso).getTime();
   const d = Math.floor(diff / 86_400_000);
-  if (d === 0) return "Aujourd'hui";
-  if (d === 1) return 'Hier';
-  if (d < 30)  return `Il y a ${d} jours`;
+  if (d <= 0)  return t('providers.ago_today');
+  if (d === 1) return t('providers.ago_yesterday');
+  if (d < 30)  return t('providers.ago_days', { count: d });
   const m = Math.floor(d / 30);
-  if (m < 12)  return `Il y a ${m} mois`;
-  return `Il y a ${Math.floor(m / 12)} an${Math.floor(m / 12) > 1 ? 's' : ''}`;
+  if (m < 12)  return t('providers.ago_months', { count: m });
+  return t('providers.ago_years', { count: Math.floor(m / 12) });
 }
+
+/** Les avis des autres clients ne montrent que « Prénom N. », jamais le nom complet. */
+function shortName(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+}
+
+const DATE_LOCALES: Record<string, string> = { fr: 'fr-BE', nl: 'nl-BE', en: 'en-GB', pl: 'pl-PL' };
 
 function avatarInitials(name?: string): string {
   if (!name) return '?';
@@ -68,7 +77,8 @@ function avatarInitials(name?: string): string {
 
 function ReviewCard({ review }: { review: Review }) {
   const theme = useAppTheme();
-  const clientName = cleanName(review.client?.name, { email: review.client?.email, fallback: 'Client' });
+  const { t } = useTranslation();
+  const clientName = shortName(cleanName(review.client?.name, { email: review.client?.email, fallback: t('providers.client_fallback') }));
   const initials   = avatarInitials(clientName);
 
   return (
@@ -81,7 +91,7 @@ function ReviewCard({ review }: { review: Review }) {
           <Text style={[rv.name, { color: theme.textAlt, fontFamily: FONTS.sansMedium }]} numberOfLines={1}>{clientName}</Text>
           <Stars rating={review.rating} size={12} />
         </View>
-        <Text style={[rv.date, { color: theme.textMuted, fontFamily: FONTS.mono }]}>{timeAgo(review.createdAt)}</Text>
+        <Text style={[rv.date, { color: theme.textMuted, fontFamily: FONTS.mono }]}>{timeAgo(review.createdAt, t)}</Text>
       </View>
       {!!review.comment && (
         <Text style={[rv.comment, { color: theme.textSub, fontFamily: FONTS.sans }]}>{review.comment}</Text>
@@ -112,7 +122,7 @@ const rv = StyleSheet.create({
 
 export default function ProviderDetailScreen() {
   const router = useRouter();
-  const { t }  = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme  = useAppTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
@@ -193,7 +203,7 @@ export default function ProviderDetailScreen() {
     const notFound = (
       <>
         <Feather name="alert-circle" size={56} color={theme.textMuted} />
-        <Text style={[s.errorText, { color: theme.textMuted, fontFamily: FONTS.sans }]}>Prestataire introuvable</Text>
+        <Text style={[s.errorText, { color: theme.textMuted, fontFamily: FONTS.sans }]}>{t('providers.not_found')}</Text>
         <PressScale accessibilityRole="button" style={[s.backBtnFallback, { backgroundColor: theme.accent }]} onPress={() => { goBack(router, '/(tabs)/dashboard'); }}>
           <Text style={[s.backBtnFallbackText, { color: theme.accentText, fontFamily: FONTS.sansMedium }]}>{t('common.back')}</Text>
         </PressScale>
@@ -229,29 +239,29 @@ export default function ProviderDetailScreen() {
     ? Math.round((Number(provider.acceptedRequests) / totalRequests) * 100)
     : null;
   const memberSince  = provider.createdAt
-    ? new Date(provider.createdAt).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+    ? new Date(provider.createdAt).toLocaleDateString(DATE_LOCALES[i18n.language] ?? 'en-GB', { month: 'long', year: 'numeric' })
     : null;
   const avatarUri = resolveAvatarUrl(provider.avatarUrl);
 
   // Build subtitle parts: category, experience, city
   const subtitleParts: string[] = [];
   if (provider.categories?.[0]?.name) subtitleParts.push(provider.categories[0].name.toUpperCase());
-  if (memberSince) subtitleParts.push(`DEPUIS ${memberSince.toUpperCase()}`);
+  if (memberSince) subtitleParts.push(t('providers.since', { date: memberSince }).toUpperCase());
   if (provider.city) subtitleParts.push(provider.city.toUpperCase());
   const subtitleText = subtitleParts.join(' \u00B7 ');
 
   // Build stat strip items
   const statItems: { label: string; value: string | number; unit?: string }[] = [
-    { label: 'NOTE', value: avgRating > 0 ? avgRating.toFixed(1) : '-', unit: '/5' },
-    { label: 'MISSIONS', value: jobsDone },
+    { label: t('providers.rating').toUpperCase(), value: avgRating > 0 ? avgRating.toFixed(1) : '-', unit: '/5' },
+    { label: t('providers.missions').toUpperCase(), value: jobsDone },
   ];
   if (acceptRate !== null) {
     // Taux d'acceptation réel (acceptedRequests/totalRequests) — pas de la ponctualité
-    statItems.push({ label: 'ACCEPTATION', value: acceptRate, unit: '%' });
+    statItems.push({ label: t('providers.acceptance').toUpperCase(), value: acceptRate, unit: '%' });
   }
   // Response time placeholder — show if available
   if (provider.avgResponseMin) {
-    statItems.push({ label: 'RESP.', value: provider.avgResponseMin, unit: 'min' });
+    statItems.push({ label: t('providers.response').toUpperCase(), value: provider.avgResponseMin, unit: 'min' });
   }
 
   // First name for CTA (déjà calculé en `firstNameCb` plus haut, on le réutilise)
@@ -266,7 +276,7 @@ export default function ProviderDetailScreen() {
         />
   );
   const headerLabel = (
-        <Text style={[s.headerTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>PRESTATAIRE</Text>
+        <Text style={[s.headerTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>{t('providers.provider_label').toUpperCase()}</Text>
   );
 
   const identityBlock = (
@@ -306,7 +316,7 @@ export default function ProviderDetailScreen() {
             {isVerified && (
               <View style={[s.badge, { backgroundColor: 'rgba(21,193,110,0.10)' }]}>
                 <Feather name="shield" size={11} color={theme.greenText} />
-                <Text style={[s.badgeText, { color: theme.greenText, fontFamily: FONTS.mono }]}>VÉRIFIÉ</Text>
+                <Text style={[s.badgeText, { color: theme.greenText, fontFamily: FONTS.mono }]}>{t('providers.verified').toUpperCase()}</Text>
               </View>
             )}
             {avgRating > 0 && (
@@ -352,7 +362,7 @@ export default function ProviderDetailScreen() {
         provider.description ? (
           <View style={s.sectionWrap}>
             <View style={s.sectionHeaderRow}>
-              <Text style={[s.sectionTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>À PROPOS</Text>
+              <Text style={[s.sectionTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>{t('providers.about').toUpperCase()}</Text>
             </View>
             <View style={[s.card, { backgroundColor: theme.cardBg, borderColor: theme.borderLight }]}>
               <Text style={[s.desc, { color: theme.textSub, fontFamily: FONTS.sans }]}>{provider.description}</Text>
@@ -366,7 +376,7 @@ export default function ProviderDetailScreen() {
         !!provider.categories?.length && (
           <View style={s.sectionWrap}>
             <View style={s.sectionHeaderRow}>
-              <Text style={[s.sectionTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>SPÉCIALITÉS</Text>
+              <Text style={[s.sectionTitle, { color: theme.textMuted, fontFamily: FONTS.mono }]}>{t('providers.specialties').toUpperCase()}</Text>
             </View>
             <View style={[s.card, { backgroundColor: theme.cardBg, borderColor: theme.borderLight }]}>
               <View style={s.chips}>
@@ -390,7 +400,7 @@ export default function ProviderDetailScreen() {
             </Text>
             {totalRatings > 0 && (
               <Text style={[s.sectionAction, { color: theme.textSub, fontFamily: FONTS.sansMedium }]}>
-                {totalRatings} au total
+                {t('providers.total_reviews', { count: totalRatings })}
               </Text>
             )}
           </View>
@@ -413,7 +423,7 @@ export default function ProviderDetailScreen() {
                   onPress={() => setShowAll(true)}
                 >
                   <Text style={[s.seeAllText, { color: theme.textSub, fontFamily: FONTS.sansMedium }]}>
-                    {t('providers.see_all_reviews')} ({reviews.length - 3} de plus)
+                    {t('providers.see_all_reviews')} ({t('providers.see_more_count', { count: reviews.length - 3 })})
                   </Text>
                   <Feather name="chevron-down" size={14} color={theme.textSub} />
                 </PressScale>
@@ -436,7 +446,7 @@ export default function ProviderDetailScreen() {
           ) : (
             <>
               <Text style={[s.ctaText, { color: theme.accentText, fontFamily: FONTS.bebas, includeFontPadding: false }]}>
-                Demander {firstName}
+                {t('providers.request_cta', { name: firstName })}
               </Text>
               <Feather name="arrow-right" size={18} color={theme.accentText} />
             </>
@@ -507,10 +517,10 @@ export default function ProviderDetailScreen() {
               <Feather name="clock" size={24} color={theme.textSub} />
             </View>
             <Text style={[s.modalTitle, { color: theme.text, fontFamily: FONTS.bebas, includeFontPadding: false }]}>
-              {firstName} n’est pas dispo
+              {t('providers.busy_title', { name: firstName })}
             </Text>
             <Text style={[s.modalBody, { color: theme.textSub, fontFamily: FONTS.sans }]}>
-              {firstName} est actuellement occupé ou hors ligne. Vous pouvez planifier une mission avec lui pour plus tard, ou trouver un autre prestataire disponible maintenant.
+              {t('providers.busy_body', { name: firstName })}
             </Text>
 
             <PressScale accessibilityRole="button"
@@ -519,7 +529,7 @@ export default function ProviderDetailScreen() {
             >
               <Feather name="calendar" size={18} color={theme.accentText} />
               <Text style={[s.modalPrimaryText, { color: theme.accentText, fontFamily: FONTS.sansMedium }]}>
-                Planifier avec {firstName}
+                {t('providers.busy_schedule', { name: firstName })}
               </Text>
             </PressScale>
 
@@ -528,12 +538,12 @@ export default function ProviderDetailScreen() {
               onPress={handleFindOther}
             >
               <Text style={[s.modalSecondaryText, { color: theme.text, fontFamily: FONTS.sansMedium }]}>
-                Trouver un autre prestataire
+                {t('providers.busy_find_other')}
               </Text>
             </PressScale>
 
             <PressScale accessibilityRole="button" onPress={() => setBusyModal(false)} style={{ paddingVertical: 8 }}>
-              <Text style={[s.modalCancel, { color: theme.textMuted, fontFamily: FONTS.sans }]}>Annuler</Text>
+              <Text style={[s.modalCancel, { color: theme.textMuted, fontFamily: FONTS.sans }]}>{t('common.cancel')}</Text>
             </PressScale>
           </PressScale>
           </View>
