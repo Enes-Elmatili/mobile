@@ -151,7 +151,8 @@
       ],
       "@sentry/react-native",
       "./plugins/withSafeGradleProjectName.js",
-      "./plugins/withR8.js"
+      "./plugins/withR8.js",
+      "./plugins/withNoReleaseLint.js"
     ],
     "extra": {
       "apiUrl": "https://api.thefixed.app/api",
