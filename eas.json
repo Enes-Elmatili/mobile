@@ -33,7 +33,8 @@
         "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "710118047947-u75j0v3q7bolq0jucn486c4hjct68nj4.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "710118047947-0707kj90f8bijv76pi8obqis2agmp69d.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "710118047947-3e7ls24vbo7b0k1il8la2fh1u9q74rc6.apps.googleusercontent.com",
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+        "EXPO_PUBLIC_USE_RN_FETCH": "1"
       },
       "ios": {
         "image": "latest"
@@ -56,7 +57,8 @@
         "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "710118047947-u75j0v3q7bolq0jucn486c4hjct68nj4.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "710118047947-0707kj90f8bijv76pi8obqis2agmp69d.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "710118047947-3e7ls24vbo7b0k1il8la2fh1u9q74rc6.apps.googleusercontent.com",
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true",
+        "EXPO_PUBLIC_USE_RN_FETCH": "1"
       }
     },
     "apk": {
